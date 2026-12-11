@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>震情复核端 · 拾取签发与目录版本台账</title>
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <link rel="stylesheet" href="/review.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" style="color:var(--ok)">✓</span>
+      <div>
+        <h1>震情复核端 · 选定震相拾取 / 台网目录版本 / 速报签发</h1>
+        <p class="subtitle">标定检修锁与签发配额实时拦截 · 目录升级出具新版复核单 · 旧单哈希落锁不可变动</p>
+      </div>
+    </div>
+    <nav class="topnav">
+      <span class="seed-chip">种子 <b id="seed-value">—</b></span>
+      <a class="btn btn-ghost btn-small" href="/">波形分析台 →</a>
+      <a class="btn btn-ghost btn-small" href="/legacy">缺陷复现</a>
+    </nav>
+  </header>
+
+  <main class="review-page">
+    <!-- 目录版本条 -->
+    <section class="card catalog-bar">
+      <div class="cb-left">
+        <h2>台网目录版本</h2>
+        <div class="version-chips" id="version-chips"><span class="muted">加载中…</span></div>
+      </div>
+      <div class="cb-right">
+        <div id="catalog-stale-banner" class="alert alert-warn hidden" style="margin:0"></div>
+        <button class="btn btn-small" type="button" data-review-refresh="1">刷新视图</button>
+      </div>
+    </section>
+
+    <div class="review-grid">
+      <!-- 左：台站与开关 -->
+      <section class="card panel">
+        <div class="panel-head">
+          <h2>台站与签发条件</h2>
+          <span class="muted" style="font-size:12px">点击行选择复核台站</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data station-table">
+            <thead>
+              <tr><th>台站</th><th>标定检修</th><th>签发配额</th></tr>
+            </thead>
+            <tbody id="station-tbody"></tbody>
+          </table>
+        </div>
+        <div class="legend">
+          <span class="badge badge-danger">标定检修开启 → 立拒</span>
+          <span class="badge badge-warn">配额 0 → 立拒</span>
+          <span class="badge badge-ok">正常且有额度 → 可签出</span>
+        </div>
+      </section>
+
+      <!-- 中：拾取详情与签发 -->
+      <section class="card panel sign-panel">
+        <div class="panel-head">
+          <h2>选定震相拾取与复核签发</h2>
+          <span class="badge badge-info" id="view-version-badge">—</span>
+        </div>
+        <div id="pick-detail" class="pick-detail"><span class="muted">请先在左侧选择台站</span></div>
+
+        <form id="sign-form" class="sign-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="reviewer-input">复核员</label>
+              <input class="input" id="reviewer-input" value="值班复核员" maxlength="40" />
+            </div>
+            <div class="field" style="flex:1">
+              <label for="note-input">复核备注（可选）</label>
+              <input class="input" id="note-input" placeholder="如：P 波清晰，与邻台比对一致" maxlength="200" />
+            </div>
+          </div>
+          <div id="sign-result" class="hidden"></div>
+          <button class="btn btn-primary btn-block" type="submit" id="sign-btn">
+            出具速报复核单（落锁）
+          </button>
+          <p class="muted" style="font-size:11.5px;margin:8px 0 0">
+            签发时服务端依次校验：目录版本是否最新 → 标定检修开关 → 剩余配额 → 拾取是否存在；
+            成功后复核单进入 append-only 哈希链，不可修改或删除。
+          </p>
+        </form>
+      </section>
+
+      <!-- 右：台账 + 演练控制台 -->
+      <aside class="review-right">
+        <section class="card panel ledger-panel">
+          <div class="panel-head">
+            <h2>复核单台账 <span class="badge badge-purple" id="ledger-count">0</span></h2>
+            <button class="btn btn-small" type="button" data-verify-ledger="1">校验哈希链</button>
+          </div>
+          <div id="ledger-verify-result"></div>
+          <div class="ledger-list" id="ledger-list"></div>
+        </section>
+
+        <section class="card panel drill-panel">
+          <div class="panel-head">
+            <h2>演练控制台</h2>
+            <span class="badge badge-warn">仅本机</span>
+          </div>
+          <p class="muted" style="font-size:12px;margin:0 0 10px">
+            切换标定开关/配额、升级目录或重置场景，用于检验拦截与新版出单；管理接口仅接受回环访问。
+          </p>
+          <div class="drill-actions">
+            <button class="btn btn-small btn-danger" type="button" data-drill="lock-quota">套用场景：西坡检修锁 + 北岭配额0 + 东翼有额度</button>
+            <button class="btn btn-small btn-primary" type="button" data-drill="upgrade">模拟台网目录升级（出 v2）</button>
+            <button class="btn btn-small" type="button" data-drill="reset">重置演练（目录回 v1、开关复原、台账清空）</button>
+          </div>
+          <div class="drill-stations" id="drill-stations"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>震情复核端 · 与分析台共用同一份固定种子台网采样集</span>
+    <span class="muted" id="review-boot"></span>
+  </footer>
+
+  <script type="module" src="/review.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* 台站名录首屏样式（entry 专属，体积小） */
+.page { padding: 22px; max-width: 1280px; margin: 0 auto; width: 100%; }
+
+.list-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px; margin-bottom: 18px; flex-wrap: wrap;
+}
+.list-head h2 { font-size: 20px; }
+.list-head p { margin: 6px 0 0; font-size: 13px; max-width: 640px; }
+.list-meta {
+  font-family: var(--mono); font-size: 12px; color: var(--text-dim);
+  border: 1px dashed var(--line); border-radius: 8px; padding: 8px 12px;
+  background: rgba(18, 26, 40, 0.6);
+}
+
+.station-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+}
+.station-card {
+  position: relative; padding: 16px 16px 14px;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+.station-card::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 3px;
+  background: linear-gradient(180deg, var(--accent), transparent);
+  opacity: 0.7;
+}
+.station-card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.station-card.locked::before { background: linear-gradient(180deg, var(--danger), transparent); }
+.station-card.exhausted::before { background: linear-gradient(180deg, var(--warn), transparent); }
+
+.sc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.sc-name { font-size: 17px; font-weight: 700; }
+.sc-code { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 2px; }
+.sc-region { font-size: 12px; color: var(--text-faint); margin-top: 2px; }
+
+.sc-meta {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  font-size: 12px;
+}
+.sc-meta .cell {
+  background: rgba(13, 21, 36, 0.8); border: 1px solid var(--line-soft);
+  border-radius: 8px; padding: 7px 9px;
+}
+.sc-meta .k { display: block; color: var(--text-faint); font-size: 10.5px; letter-spacing: 0.05em; }
+.sc-meta .v { font-family: var(--mono); color: var(--text); font-weight: 600; }
+
+.sc-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sc-flags { display: flex; gap: 6px; flex-wrap: wrap; }
+.sc-open { flex-shrink: 0; }
+
+.skeleton-card {
+  height: 168px; border-radius: var(--radius); border: 1px solid var(--line-soft);
+  background: linear-gradient(100deg, var(--bg-elev) 30%, var(--bg-elev-2) 50%, var(--bg-elev) 70%);
+  background-size: 220% 100%; animation: shimmer 1.3s infinite;
+}
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+@media (max-width: 560px) {
+  .page { padding: 14px; }
+  .station-grid { grid-template-columns: 1fr; }
+}

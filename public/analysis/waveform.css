@@ -1,0 +1,97 @@
+/* 波形分析界面（打开波形时由 waveform-view.js 动态注入） */
+.wf-shell { display: flex; flex-direction: column; gap: 12px; }
+
+.wf-topbar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 14px;
+}
+.wf-back { flex-shrink: 0; }
+.wf-switcher { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 260px; }
+.wf-chip {
+  padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg-elev); color: var(--text-dim);
+  font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: var(--sans);
+  transition: all 0.12s ease;
+}
+.wf-chip:hover { border-color: var(--accent); color: var(--text); }
+.wf-chip.active {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25) inset;
+}
+.wf-attrib {
+  font-family: var(--mono); font-size: 12px; color: var(--text);
+  background: #0d1524; border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 12px; white-space: nowrap;
+}
+.wf-attrib b { color: var(--accent); }
+.wf-attrib .stale-warn { color: var(--warn); }
+
+.wf-toolbar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 14px;
+}
+.wf-toolbar label.check {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px;
+  color: var(--text-dim); cursor: pointer; user-select: none;
+}
+.wf-toolbar input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
+.wf-stat {
+  margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap;
+  font-family: var(--mono); font-size: 11.5px; color: var(--text-faint);
+}
+.wf-stat b { color: var(--text-dim); font-weight: 600; }
+.wf-stat .drop b { color: var(--warn); }
+.wf-stat .ok b { color: var(--ok); }
+
+.wf-main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; align-items: start; }
+.wf-canvas-card { padding: 10px; position: relative; }
+#wf-canvas { display: block; width: 100%; height: 560px; border-radius: 8px; cursor: crosshair; }
+
+.wf-readout {
+  position: absolute; left: 22px; bottom: 22px; min-width: 230px; max-width: 320px;
+  background: rgba(8, 13, 23, 0.92); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font-family: var(--mono); font-size: 11px; color: var(--text-dim);
+  pointer-events: none; display: none;
+}
+.wf-readout.show { display: block; }
+.wf-readout .ro-title { color: var(--accent); margin-bottom: 4px; font-weight: 700; }
+.wf-readout table { width: 100%; border-collapse: collapse; }
+.wf-readout td { padding: 1px 4px; }
+.wf-readout td:last-child { text-align: right; color: var(--text); }
+
+.wf-side { display: flex; flex-direction: column; gap: 12px; }
+.wf-panel { padding: 14px; }
+.wf-panel h3 { font-size: 13.5px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+.pick-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.pick-table th {
+  text-align: left; font-size: 10.5px; color: var(--text-faint); letter-spacing: 0.05em;
+  padding: 4px 6px; border-bottom: 1px solid var(--line);
+}
+.pick-table td { padding: 5px 6px; border-bottom: 1px solid var(--line-soft); font-family: var(--mono); }
+.pick-table tr.ref td { color: var(--accent); font-weight: 700; }
+.pick-table .conf { color: var(--ok); }
+
+.pick-summary {
+  margin-top: 10px; padding: 10px; border-radius: 8px;
+  background: var(--accent-soft); border: 1px solid rgba(56, 189, 248, 0.3);
+  font-size: 12.5px;
+}
+.pick-summary .ps-time { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--accent); }
+.pick-summary .ps-sub { color: var(--text-dim); font-size: 11.5px; margin-top: 2px; }
+
+.verify-box { font-size: 12px; color: var(--text-dim); }
+.verify-box table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11px; margin-top: 6px; }
+.verify-box td { padding: 2px 4px; border-bottom: 1px solid var(--line-soft); }
+.verify-box td:last-child { text-align: right; color: var(--text); }
+
+.wf-loading-mask {
+  position: absolute; inset: 10px; border-radius: 8px;
+  background: rgba(10, 17, 29, 0.55); display: flex; align-items: center; justify-content: center;
+  gap: 10px; color: var(--text-dim); font-size: 13px; z-index: 5;
+}
+.wf-error { margin: 0; }
+
+@media (max-width: 1100px) {
+  .wf-main { grid-template-columns: 1fr; }
+  #wf-canvas { height: 460px; }
+}

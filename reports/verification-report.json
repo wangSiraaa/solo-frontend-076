@@ -1,0 +1,1276 @@
+{
+  "generatedAt": "2026-12-11T04:22:55.235Z",
+  "durationMs": 5122,
+  "seed": 20261211,
+  "baseUrl": "http://127.0.0.1:8793",
+  "env": {
+    "node": "v20.20.2",
+    "platform": "linux",
+    "arch": "arm64",
+    "chrome": "Google Chrome for Testing 159.0.8154.59"
+  },
+  "suites": {
+    "core": {
+      "suite": "core",
+      "passed": true,
+      "seed": 20261211,
+      "checks": [
+        {
+          "name": "固定种子两次合成逐样本一致",
+          "ok": true,
+          "detail": {
+            "seed": 20261211,
+            "stations": 6
+          }
+        },
+        {
+          "name": "拾取对拍 BL-01（参考通道 HHE）",
+          "ok": true,
+          "detail": {
+            "truthSec": 34.6,
+            "pickedSec": 34.56,
+            "errorSec": 0.04,
+            "tolSec": 0.25,
+            "refinedDetected": true
+          }
+        },
+        {
+          "name": "拾取对拍 XP-02（参考通道 HHE）",
+          "ok": true,
+          "detail": {
+            "truthSec": 27.8,
+            "pickedSec": 27.78,
+            "errorSec": 0.02,
+            "tolSec": 0.25,
+            "refinedDetected": true
+          }
+        },
+        {
+          "name": "拾取对拍 ZT-03（参考通道 HHE）",
+          "ok": true,
+          "detail": {
+            "truthSec": 41.2,
+            "pickedSec": 41.22,
+            "errorSec": 0.02,
+            "tolSec": 0.25,
+            "refinedDetected": true
+          }
+        },
+        {
+          "name": "拾取对拍 DY-04（参考通道 HHE）",
+          "ok": true,
+          "detail": {
+            "truthSec": 22.4,
+            "pickedSec": 22.37,
+            "errorSec": 0.03,
+            "tolSec": 0.25,
+            "refinedDetected": true
+          }
+        },
+        {
+          "name": "拾取对拍 NY-05（参考通道 HHE）",
+          "ok": true,
+          "detail": {
+            "truthSec": 31.9,
+            "pickedSec": 31.86,
+            "errorSec": 0.04,
+            "tolSec": 0.25,
+            "refinedDetected": true
+          }
+        },
+        {
+          "name": "拾取对拍 GK-06（参考通道 HHE）",
+          "ok": true,
+          "detail": {
+            "truthSec": 38.5,
+            "pickedSec": 38.47,
+            "errorSec": 0.03,
+            "tolSec": 0.25,
+            "refinedDetected": true
+          }
+        },
+        {
+          "name": "全部台站参考通道拾取误差 ≤ 0.25s",
+          "ok": true,
+          "detail": {
+            "rows": [
+              {
+                "station": "北岭台 BL-01",
+                "err": 0.04
+              },
+              {
+                "station": "西坡台 XP-02",
+                "err": 0.02
+              },
+              {
+                "station": "中台台 ZT-03",
+                "err": 0.02
+              },
+              {
+                "station": "东翼台 DY-04",
+                "err": 0.03
+              },
+              {
+                "station": "南峪台 NY-05",
+                "err": 0.04
+              },
+              {
+                "station": "关口台 GK-06",
+                "err": 0.03
+              }
+            ]
+          }
+        },
+        {
+          "name": "全部 36 通道拾取误差 ≤ 0.40s 且全部检出",
+          "ok": true,
+          "detail": {
+            "maxErrors": [
+              {
+                "station": "北岭台 BL-01",
+                "max": 0.26
+              },
+              {
+                "station": "西坡台 XP-02",
+                "max": 0.3
+              },
+              {
+                "station": "中台台 ZT-03",
+                "max": 0.03
+              },
+              {
+                "station": "东翼台 DY-04",
+                "max": 0.13
+              },
+              {
+                "station": "南峪台 NY-05",
+                "max": 0.31
+              },
+              {
+                "station": "关口台 GK-06",
+                "max": 0.33
+              }
+            ]
+          }
+        },
+        {
+          "name": "纪元守卫：旧纪元/错站回包丢弃，当前会话提交",
+          "ok": true,
+          "detail": {
+            "epoch": 2,
+            "currentStationId": "DY-04",
+            "committed": 1,
+            "droppedStale": 2
+          }
+        },
+        {
+          "name": "三连切乱序回包仅最新会话可提交",
+          "ok": true,
+          "detail": {
+            "epoch": 3,
+            "currentStationId": "GK-06",
+            "committed": 1,
+            "droppedStale": 2
+          }
+        },
+        {
+          "name": "波形容器编码/解码逐样本往返一致",
+          "ok": true,
+          "detail": {
+            "bytes": 147544,
+            "maxDiff": 0
+          }
+        }
+      ],
+      "pickRows": [
+        {
+          "station": "北岭台 BL-01",
+          "samples": 16384,
+          "truthRefTime": 34.6,
+          "pickedRefTime": 34.56,
+          "refErrorSec": 0.04,
+          "refWithinTol": true,
+          "maxChannelErrorSec": 0.26,
+          "refinedDetected": true,
+          "channels": [
+            {
+              "code": "HHZ",
+              "truth": 34.44,
+              "pick": 34.46,
+              "errSec": 0.02,
+              "detected": true
+            },
+            {
+              "code": "HHN",
+              "truth": 34.52,
+              "pick": 34.42,
+              "errSec": 0.1,
+              "detected": true
+            },
+            {
+              "code": "HHE",
+              "truth": 34.6,
+              "pick": 34.56,
+              "errSec": 0.04,
+              "detected": true
+            },
+            {
+              "code": "SHZ",
+              "truth": 34.65,
+              "pick": 34.67,
+              "errSec": 0.02,
+              "detected": true
+            },
+            {
+              "code": "SHN",
+              "truth": 34.72,
+              "pick": 34.98,
+              "errSec": 0.26,
+              "detected": true
+            },
+            {
+              "code": "SHE",
+              "truth": 34.79,
+              "pick": 34.77,
+              "errSec": 0.02,
+              "detected": true
+            }
+          ]
+        },
+        {
+          "station": "西坡台 XP-02",
+          "samples": 8192,
+          "truthRefTime": 27.8,
+          "pickedRefTime": 27.78,
+          "refErrorSec": 0.02,
+          "refWithinTol": true,
+          "maxChannelErrorSec": 0.3,
+          "refinedDetected": true,
+          "channels": [
+            {
+              "code": "HHZ",
+              "truth": 27.64,
+              "pick": 27.67,
+              "errSec": 0.03,
+              "detected": true
+            },
+            {
+              "code": "HHN",
+              "truth": 27.72,
+              "pick": 27.74,
+              "errSec": 0.02,
+              "detected": true
+            },
+            {
+              "code": "HHE",
+              "truth": 27.8,
+              "pick": 27.78,
+              "errSec": 0.02,
+              "detected": true
+            },
+            {
+              "code": "SHZ",
+              "truth": 27.85,
+              "pick": 28.15,
+              "errSec": 0.3,
+              "detected": true
+            },
+            {
+              "code": "SHN",
+              "truth": 27.92,
+              "pick": 27.91,
+              "errSec": 0.01,
+              "detected": true
+            },
+            {
+              "code": "SHE",
+              "truth": 27.99,
+              "pick": 27.97,
+              "errSec": 0.02,
+              "detected": true
+            }
+          ]
+        },
+        {
+          "station": "中台台 ZT-03",
+          "samples": 12288,
+          "truthRefTime": 41.2,
+          "pickedRefTime": 41.22,
+          "refErrorSec": 0.02,
+          "refWithinTol": true,
+          "maxChannelErrorSec": 0.03,
+          "refinedDetected": true,
+          "channels": [
+            {
+              "code": "HHZ",
+              "truth": 41.04,
+              "pick": 41.07,
+              "errSec": 0.03,
+              "detected": true
+            },
+            {
+              "code": "HHN",
+              "truth": 41.12,
+              "pick": 41.13,
+              "errSec": 0.01,
+              "detected": true
+            },
+            {
+              "code": "HHE",
+              "truth": 41.2,
+              "pick": 41.22,
+              "errSec": 0.02,
+              "detected": true
+            },
+            {
+              "code": "SHZ",
+              "truth": 41.25,
+              "pick": 41.24,
+              "errSec": 0.01,
+              "detected": true
+            },
+            {
+              "code": "SHN",
+              "truth": 41.32,
+              "pick": 41.34,
+              "errSec": 0.02,
+              "detected": true
+            },
+            {
+              "code": "SHE",
+              "truth": 41.39,
+              "pick": 41.41,
+              "errSec": 0.02,
+              "detected": true
+            }
+          ]
+        },
+        {
+          "station": "东翼台 DY-04",
+          "samples": 6144,
+          "truthRefTime": 22.4,
+          "pickedRefTime": 22.37,
+          "refErrorSec": 0.03,
+          "refWithinTol": true,
+          "maxChannelErrorSec": 0.13,
+          "refinedDetected": true,
+          "channels": [
+            {
+              "code": "HHZ",
+              "truth": 22.24,
+              "pick": 22.23,
+              "errSec": 0.01,
+              "detected": true
+            },
+            {
+              "code": "HHN",
+              "truth": 22.32,
+              "pick": 22.35,
+              "errSec": 0.03,
+              "detected": true
+            },
+            {
+              "code": "HHE",
+              "truth": 22.4,
+              "pick": 22.37,
+              "errSec": 0.03,
+              "detected": true
+            },
+            {
+              "code": "SHZ",
+              "truth": 22.45,
+              "pick": 22.47,
+              "errSec": 0.02,
+              "detected": true
+            },
+            {
+              "code": "SHN",
+              "truth": 22.52,
+              "pick": 22.53,
+              "errSec": 0.01,
+              "detected": true
+            },
+            {
+              "code": "SHE",
+              "truth": 22.59,
+              "pick": 22.72,
+              "errSec": 0.13,
+              "detected": true
+            }
+          ]
+        },
+        {
+          "station": "南峪台 NY-05",
+          "samples": 8192,
+          "truthRefTime": 31.9,
+          "pickedRefTime": 31.86,
+          "refErrorSec": 0.04,
+          "refWithinTol": true,
+          "maxChannelErrorSec": 0.31,
+          "refinedDetected": true,
+          "channels": [
+            {
+              "code": "HHZ",
+              "truth": 31.74,
+              "pick": 32.03,
+              "errSec": 0.29,
+              "detected": true
+            },
+            {
+              "code": "HHN",
+              "truth": 31.82,
+              "pick": 31.84,
+              "errSec": 0.02,
+              "detected": true
+            },
+            {
+              "code": "HHE",
+              "truth": 31.9,
+              "pick": 31.86,
+              "errSec": 0.04,
+              "detected": true
+            },
+            {
+              "code": "SHZ",
+              "truth": 31.95,
+              "pick": 32.26,
+              "errSec": 0.31,
+              "detected": true
+            },
+            {
+              "code": "SHN",
+              "truth": 32.02,
+              "pick": 32.32,
+              "errSec": 0.3,
+              "detected": true
+            },
+            {
+              "code": "SHE",
+              "truth": 32.09,
+              "pick": 32.11,
+              "errSec": 0.02,
+              "detected": true
+            }
+          ]
+        },
+        {
+          "station": "关口台 GK-06",
+          "samples": 10240,
+          "truthRefTime": 38.5,
+          "pickedRefTime": 38.47,
+          "refErrorSec": 0.03,
+          "refWithinTol": true,
+          "maxChannelErrorSec": 0.33,
+          "refinedDetected": true,
+          "channels": [
+            {
+              "code": "HHZ",
+              "truth": 38.34,
+              "pick": 38.37,
+              "errSec": 0.03,
+              "detected": true
+            },
+            {
+              "code": "HHN",
+              "truth": 38.42,
+              "pick": 38.45,
+              "errSec": 0.03,
+              "detected": true
+            },
+            {
+              "code": "HHE",
+              "truth": 38.5,
+              "pick": 38.47,
+              "errSec": 0.03,
+              "detected": true
+            },
+            {
+              "code": "SHZ",
+              "truth": 38.55,
+              "pick": 38.84,
+              "errSec": 0.29,
+              "detected": true
+            },
+            {
+              "code": "SHN",
+              "truth": 38.62,
+              "pick": 38.55,
+              "errSec": 0.07,
+              "detected": true
+            },
+            {
+              "code": "SHE",
+              "truth": 38.69,
+              "pick": 39.02,
+              "errSec": 0.33,
+              "detected": true
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0
+      }
+    },
+    "api": {
+      "suite": "api",
+      "passed": true,
+      "baseUrl": "http://127.0.0.1:8793",
+      "checks": [
+        {
+          "name": "健康检查 200 且种子固定",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "service": "seismic-network-desk",
+            "seed": 20261211,
+            "bootedAt": "2026-12-11T04:22:50.130Z",
+            "currentCatalog": "CAT-NET-20261211-v1",
+            "stationCount": 6,
+            "reviewCount": 0,
+            "uptimeSec": 0.3
+          }
+        },
+        {
+          "name": "重置后目录回到 v1 且 6 站",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "current": "CAT-NET-20261211-v1",
+            "versions": [
+              {
+                "version": "CAT-NET-20261211-v1",
+                "seq": 1,
+                "label": "台网目录 v1（自动初至）",
+                "revisionNote": "启动时依固定种子合成采样集并自动拾取",
+                "createdAt": "2026-12-11T04:22:50.387Z",
+                "isCurrent": true,
+                "stationCount": 6
+              }
+            ]
+          }
+        },
+        {
+          "name": "场景开关就位：西坡检修 / 北岭零配额 / 东翼正常有额度",
+          "ok": true,
+          "detail": {
+            "xp": {
+              "maintenance": true,
+              "quota": 3
+            },
+            "bl": {
+              "quota": 0
+            },
+            "dy": {
+              "maintenance": false,
+              "quota": 5
+            }
+          }
+        },
+        {
+          "name": "西坡（标定检修开启）签发被 422 CALIBRATION_LOCKED 立拒",
+          "ok": true,
+          "detail": {
+            "status": 422,
+            "code": "CALIBRATION_LOCKED",
+            "message": "台站 西坡台（XP02）标定检修开关开启，速报签发已锁定"
+          }
+        },
+        {
+          "name": "北岭（配额 0）签发被 422 QUOTA_EXHAUSTED 立拒",
+          "ok": true,
+          "detail": {
+            "status": 422,
+            "code": "QUOTA_EXHAUSTED",
+            "message": "台站 北岭台（BL01）速报签发配额已耗尽（3/3 已用）"
+          }
+        },
+        {
+          "name": "两次拦截均未生成复核单且未扣配额",
+          "ok": true,
+          "detail": {
+            "reviewCount": 0,
+            "xpQuota": 3,
+            "blQuota": 0
+          }
+        },
+        {
+          "name": "东翼台 DY-04 正常签出 v1 复核单（201，配额 5→4）",
+          "ok": true,
+          "detail": {
+            "status": 201,
+            "id": "RV-20261211-0001",
+            "quota": 4
+          }
+        },
+        {
+          "name": "目录升级生成 v2 且当前版本切换",
+          "ok": true,
+          "detail": {
+            "v2": "CAT-NET-20261211-v2",
+            "versions": [
+              "CAT-NET-20261211-v1",
+              "CAT-NET-20261211-v2"
+            ]
+          }
+        },
+        {
+          "name": "旧目录 v1 快照仍可读取且拾取冻结不变",
+          "ok": true,
+          "detail": {
+            "v1Pick": 2237,
+            "original": 2237
+          }
+        },
+        {
+          "name": "旧视图(v1)迟读签发被 409 CATALOG_SUPERSEDED 拒绝并提示新版",
+          "ok": true,
+          "detail": {
+            "status": 409,
+            "code": "CATALOG_SUPERSEDED",
+            "current": "CAT-NET-20261211-v2"
+          }
+        },
+        {
+          "name": "迟读拒绝未新增单据，R1 哈希与内容保持冻结",
+          "ok": true,
+          "detail": {
+            "reviewCount": 1,
+            "hashSame": true
+          }
+        },
+        {
+          "name": "同一东翼台随目录 v2 出具新版复核单 R2（201，配额 4→3）",
+          "ok": true,
+          "detail": {
+            "id": "RV-20261211-0002",
+            "version": "CAT-NET-20261211-v2",
+            "quota": 3
+          }
+        },
+        {
+          "name": "对旧单的 PUT/PATCH/DELETE 均被 405 METHOD_NOT_ALLOWED 拒绝",
+          "ok": true,
+          "detail": [
+            {
+              "method": "PUT",
+              "status": 405,
+              "code": "METHOD_NOT_ALLOWED"
+            },
+            {
+              "method": "PATCH",
+              "status": 405,
+              "code": "METHOD_NOT_ALLOWED"
+            },
+            {
+              "method": "DELETE",
+              "status": 405,
+              "code": "METHOD_NOT_ALLOWED"
+            }
+          ]
+        },
+        {
+          "name": "R1 旧单哈希不变且台账哈希链校验通过（2 张单）",
+          "ok": true,
+          "detail": {
+            "hashSame": true,
+            "ledger": {
+              "ok": true,
+              "count": 2,
+              "headHash": "d777b0fc010e8347cf8cd1b3b90832262bce219c3867f7ca2d7420b9ad5539b7"
+            }
+          }
+        },
+        {
+          "name": "东翼配额耗尽后签发被 QUOTA_EXHAUSTED 立拒",
+          "ok": true,
+          "detail": {
+            "status": 422,
+            "code": "QUOTA_EXHAUSTED"
+          }
+        },
+        {
+          "name": "西坡标定锁在目录升级后依然拦截（与配额无关）",
+          "ok": true,
+          "detail": {
+            "status": 422,
+            "code": "CALIBRATION_LOCKED"
+          }
+        },
+        {
+          "name": "未知台站/未知目录/空请求分别 404/404/400",
+          "ok": true,
+          "detail": {
+            "unknownStation": 404,
+            "unknownVersion": 404,
+            "badBody": 400
+          }
+        },
+        {
+          "name": "演练管理状态可用且台账保持 2 张落锁单",
+          "ok": true,
+          "detail": {
+            "reviewCount": 2
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "name": "健康检查 200 且种子固定",
+          "ok": true
+        },
+        {
+          "name": "重置后目录回到 v1 且 6 站",
+          "ok": true
+        },
+        {
+          "name": "场景开关就位：西坡检修 / 北岭零配额 / 东翼正常有额度",
+          "ok": true
+        },
+        {
+          "name": "西坡（标定检修开启）签发被 422 CALIBRATION_LOCKED 立拒",
+          "ok": true
+        },
+        {
+          "name": "北岭（配额 0）签发被 422 QUOTA_EXHAUSTED 立拒",
+          "ok": true
+        },
+        {
+          "name": "两次拦截均未生成复核单且未扣配额",
+          "ok": true
+        },
+        {
+          "name": "东翼台 DY-04 正常签出 v1 复核单（201，配额 5→4）",
+          "ok": true
+        },
+        {
+          "name": "目录升级生成 v2 且当前版本切换",
+          "ok": true
+        },
+        {
+          "name": "旧目录 v1 快照仍可读取且拾取冻结不变",
+          "ok": true
+        },
+        {
+          "name": "旧视图(v1)迟读签发被 409 CATALOG_SUPERSEDED 拒绝并提示新版",
+          "ok": true
+        },
+        {
+          "name": "迟读拒绝未新增单据，R1 哈希与内容保持冻结",
+          "ok": true
+        },
+        {
+          "name": "同一东翼台随目录 v2 出具新版复核单 R2（201，配额 4→3）",
+          "ok": true
+        },
+        {
+          "name": "对旧单的 PUT/PATCH/DELETE 均被 405 METHOD_NOT_ALLOWED 拒绝",
+          "ok": true
+        },
+        {
+          "name": "R1 旧单哈希不变且台账哈希链校验通过（2 张单）",
+          "ok": true
+        },
+        {
+          "name": "东翼配额耗尽后签发被 QUOTA_EXHAUSTED 立拒",
+          "ok": true
+        },
+        {
+          "name": "西坡标定锁在目录升级后依然拦截（与配额无关）",
+          "ok": true
+        },
+        {
+          "name": "未知台站/未知目录/空请求分别 404/404/400",
+          "ok": true
+        },
+        {
+          "name": "演练管理状态可用且台账保持 2 张落锁单",
+          "ok": true
+        }
+      ],
+      "artifacts": {
+        "r1Id": "RV-20261211-0001",
+        "v1": "CAT-NET-20261211-v1",
+        "v2": "CAT-NET-20261211-v2"
+      },
+      "summary": {
+        "total": 18,
+        "passed": 18,
+        "failed": 0
+      }
+    },
+    "browser": {
+      "suite": "browser",
+      "skipped": false,
+      "passed": true,
+      "checks": [
+        {
+          "name": "B1 首屏仅台站名录且下发 ≤121KB",
+          "ok": true,
+          "detail": {
+            "bytes": 20073,
+            "limit": 123904,
+            "assets": [
+              {
+                "url": "/",
+                "bytes": 2141,
+                "status": 200
+              },
+              {
+                "url": "/assets/entry.css",
+                "bytes": 2987,
+                "status": 200
+              },
+              {
+                "url": "/assets/theme.css",
+                "bytes": 6760,
+                "status": 200
+              },
+              {
+                "url": "/assets/entry.js",
+                "bytes": 6078,
+                "status": 200
+              },
+              {
+                "url": "/api/stations",
+                "bytes": 1831,
+                "status": 200
+              },
+              {
+                "url": "/favicon.ico",
+                "bytes": 276,
+                "status": 404
+              }
+            ]
+          }
+        },
+        {
+          "name": "B1 打开波形前未加载 /analysis/ 滤波绘图单元",
+          "ok": true,
+          "detail": {
+            "analysisRequests": []
+          }
+        },
+        {
+          "name": "B1 名录渲染 6 张台站卡片",
+          "ok": true,
+          "detail": {}
+        },
+        {
+          "name": "B2 八连切后定格面板严格归属最后点击台站 GK-06",
+          "ok": true,
+          "detail": {
+            "lastRender": {
+              "stationId": "GK-06",
+              "epoch": 9,
+              "fromCache": false,
+              "pickSample": 3847,
+              "pickTimeSec": 38.47,
+              "renderMs": 0.9,
+              "at": 1796962971449
+            },
+            "chipActive": "GK-06",
+            "attribText": "当前台站 关口台（GK-06） · 纪元 #9 · P 38.470s",
+            "guard": {
+              "epoch": 9,
+              "currentStationId": "GK-06",
+              "committed": 3,
+              "droppedStale": 5
+            },
+            "workerComputeMedianMs": 2.78
+          }
+        },
+        {
+          "name": "B2 主线程 click 处理 P90 ≤ 16ms（Event Timing processingEnd-startTime，Worker 并行计算期间）",
+          "ok": true,
+          "detail": {
+            "p90ProcessingMs": 1.23,
+            "maxProcessingMs": 2,
+            "processingSamples": [
+              0.7,
+              0.9,
+              0.9,
+              0.7,
+              0.8,
+              2,
+              0.6,
+              0.8
+            ],
+            "eventDurationP90Ms(含呈现帧等待)": 48,
+            "eventDurationSamples": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              40,
+              32
+            ],
+            "appHandlerSyncP90Ms": 0.6,
+            "canvasRenderP90Ms": 2.65
+          }
+        },
+        {
+          "name": "B2 快切期间无 ≥50ms 主线程 LongTask",
+          "ok": true,
+          "detail": {
+            "longtasks": []
+          }
+        },
+        {
+          "name": "B2 确定性旧结果迟达被纪元守卫丢弃，面板保持东翼 DY-04（零串台）",
+          "ok": true,
+          "detail": {
+            "lastStation": "DY-04",
+            "attrib": "当前台站 东翼台（DY-04） · 纪元 #12 · 快照复用 · P 22.370s ｜已拦截旧站晚到结果 BL-01 #11",
+            "guard": {
+              "epoch": 12,
+              "currentStationId": "DY-04",
+              "committed": 4,
+              "droppedStale": 6
+            },
+            "staleDropsView": 6
+          }
+        },
+        {
+          "name": "B2 结构化拷贝往返成本实测（393KB 量级，远低于帧预算）",
+          "ok": true,
+          "detail": {
+            "bytesPerBuffer": 393216,
+            "iterations": 15,
+            "copyRoundtripMedianMs": 0.3,
+            "copyRoundtripP90Ms": 1,
+            "transferRoundtripMedianMs": 0.1,
+            "transferRoundtripP90Ms": 0.2,
+            "note": "本项目生产路径选择结构化拷贝：发送方保留只读 raw 缓冲用于叠加回放/逐点核验"
+          }
+        },
+        {
+          "name": "B2 切站清理后堆增长 < 13MB（CDP 强制 GC 后存活堆对比名录基线）",
+          "ok": true,
+          "detail": {
+            "heapBase": 840611,
+            "heapBeforeCleanup": 1643938,
+            "heapAfterFirstGc": 1645445,
+            "heapAfterSecondGc": 1647281,
+            "growthBytes": 806670,
+            "limit": 13631488
+          }
+        },
+        {
+          "name": "B3-A 复现：主线程同步朴素 FIR 点击耗时 P90 > 16ms（僵死几十毫秒）",
+          "ok": true,
+          "detail": {
+            "handlerP90Ms": 107.86,
+            "runs": [
+              {
+                "stationId": "BL-01",
+                "handlerMs": 50.8,
+                "filterMs": 43.1,
+                "pickMs": 2.4,
+                "renderMs": 4.9,
+                "pickTime": 34.56
+              },
+              {
+                "stationId": "BL-01",
+                "handlerMs": 108.1,
+                "filterMs": 106.1,
+                "pickMs": 0.7,
+                "renderMs": 1.2,
+                "pickTime": 34.56
+              },
+              {
+                "stationId": "BL-01",
+                "handlerMs": 106.9,
+                "filterMs": 105.4,
+                "pickMs": 0.6,
+                "renderMs": 0.7,
+                "pickTime": 34.56
+              }
+            ],
+            "clickDurations": [
+              56,
+              120
+            ],
+            "longtasks": [
+              51,
+              109,
+              108
+            ]
+          }
+        },
+        {
+          "name": "B3-A 复现：同步滤波产生主线程 LongTask 或显著帧间隔",
+          "ok": true,
+          "detail": {
+            "longtasks": [
+              51,
+              109,
+              108
+            ],
+            "maxFrameGap": 83.4,
+            "benchLongTasks": [
+              51,
+              109,
+              108
+            ]
+          }
+        },
+        {
+          "name": "B3-B 复现：旧站 BL 晚到结果无条件覆写，面板定格 BL 而选中 DY（串台）",
+          "ok": true,
+          "detail": {
+            "selectedId": "DY-04",
+            "panelId": "BL-01",
+            "crossTalkCount": 1
+          }
+        },
+        {
+          "name": "B4-UI 西坡标定检修：页面签发被锁并展示 CALIBRATION_LOCKED",
+          "ok": true,
+          "detail": {}
+        },
+        {
+          "name": "B4-UI 北岭配额耗尽：页面签发被拒并展示 QUOTA_EXHAUSTED",
+          "ok": true,
+          "detail": {}
+        },
+        {
+          "name": "B4-UI 东翼不受牵连：v1 复核单签出成功并入台账",
+          "ok": true,
+          "detail": {}
+        },
+        {
+          "name": "B4-UI 目录升级后旧视图迟读签发被 409 拦截并引导刷新",
+          "ok": true,
+          "detail": {}
+        },
+        {
+          "name": "B4-UI 同站 v2 新版单出具，两张旧单均显示落锁且哈希链通过",
+          "ok": true,
+          "detail": {
+            "sheetCount": 2,
+            "lockedCount": 2,
+            "ledgerText": "✓ 哈希链校验通过：2 张旧单全部密封且未被改动"
+          }
+        },
+        {
+          "name": "B0 浏览器全程无未捕获 pageerror",
+          "ok": true,
+          "detail": {
+            "pageErrors": [],
+            "reviewErrors": [],
+            "legacyBlockErrors": [],
+            "legacyStaleErrors": [],
+            "consoleErrors": []
+          }
+        }
+      ],
+      "metrics": {
+        "chrome": "/tmp/chrome-arm/chrome-linux-arm64/chrome",
+        "firstScreenBytes": 20073,
+        "firstScreenAssets": [
+          {
+            "url": "/",
+            "bytes": 2141,
+            "status": 200
+          },
+          {
+            "url": "/assets/entry.css",
+            "bytes": 2987,
+            "status": 200
+          },
+          {
+            "url": "/assets/theme.css",
+            "bytes": 6760,
+            "status": 200
+          },
+          {
+            "url": "/assets/entry.js",
+            "bytes": 6078,
+            "status": 200
+          },
+          {
+            "url": "/api/stations",
+            "bytes": 1831,
+            "status": 200
+          },
+          {
+            "url": "/favicon.ico",
+            "bytes": 276,
+            "status": 404
+          }
+        ],
+        "heapBase": 840611,
+        "clickEvents": [
+          {
+            "duration": 48,
+            "procMs": 0.7
+          },
+          {
+            "duration": 48,
+            "procMs": 0.9
+          },
+          {
+            "duration": 48,
+            "procMs": 0.9
+          },
+          {
+            "duration": 48,
+            "procMs": 0.7
+          },
+          {
+            "duration": 48,
+            "procMs": 0.8
+          },
+          {
+            "duration": 48,
+            "procMs": 2
+          },
+          {
+            "duration": 40,
+            "procMs": 0.6
+          },
+          {
+            "duration": 32,
+            "procMs": 0.8
+          }
+        ],
+        "clickDurations": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          48,
+          40,
+          32
+        ],
+        "clickProcDurations": [
+          0.7,
+          0.9,
+          0.9,
+          0.7,
+          0.8,
+          2,
+          0.6,
+          0.8
+        ],
+        "clickP90Ms": 1.23,
+        "clickEventDurationP90Ms": 48,
+        "clickMaxProcMs": 2,
+        "longtasksBurst": [],
+        "renderP90Ms": 2.65,
+        "handlerSyncP90Ms": 0.6,
+        "burstState": {
+          "lastRender": {
+            "stationId": "GK-06",
+            "epoch": 9,
+            "fromCache": false,
+            "pickSample": 3847,
+            "pickTimeSec": 38.47,
+            "renderMs": 0.9,
+            "at": 1796962971449
+          },
+          "chipActive": "GK-06",
+          "attribText": "当前台站 关口台（GK-06） · 纪元 #9 · P 38.470s",
+          "guard": {
+            "epoch": 9,
+            "currentStationId": "GK-06",
+            "committed": 3,
+            "droppedStale": 5
+          },
+          "workerComputeMedianMs": 2.78
+        },
+        "outOfOrder": {
+          "lastStation": "DY-04",
+          "attrib": "当前台站 东翼台（DY-04） · 纪元 #12 · 快照复用 · P 22.370s ｜已拦截旧站晚到结果 BL-01 #11",
+          "guard": {
+            "epoch": 12,
+            "currentStationId": "DY-04",
+            "committed": 4,
+            "droppedStale": 6
+          },
+          "staleDropsView": 6
+        },
+        "bufferTradeoff": {
+          "bytesPerBuffer": 393216,
+          "iterations": 15,
+          "copyRoundtripMedianMs": 0.3,
+          "copyRoundtripP90Ms": 1,
+          "transferRoundtripMedianMs": 0.1,
+          "transferRoundtripP90Ms": 0.2,
+          "note": "本项目生产路径选择结构化拷贝：发送方保留只读 raw 缓冲用于叠加回放/逐点核验"
+        },
+        "heapBeforeCleanup": 1643938,
+        "heapAfterCleanup": 1647281,
+        "heapGrowthBytes": 806670,
+        "legacyBlock": {
+          "runs": [
+            {
+              "stationId": "BL-01",
+              "handlerMs": 50.8,
+              "filterMs": 43.1,
+              "pickMs": 2.4,
+              "renderMs": 4.9,
+              "pickTime": 34.56
+            },
+            {
+              "stationId": "BL-01",
+              "handlerMs": 108.1,
+              "filterMs": 106.1,
+              "pickMs": 0.7,
+              "renderMs": 1.2,
+              "pickTime": 34.56
+            },
+            {
+              "stationId": "BL-01",
+              "handlerMs": 106.9,
+              "filterMs": 105.4,
+              "pickMs": 0.6,
+              "renderMs": 0.7,
+              "pickTime": 34.56
+            }
+          ],
+          "clickDurations": [
+            56,
+            120
+          ],
+          "longtasks": [
+            51,
+            109,
+            108
+          ],
+          "maxFrameGap": 83.4,
+          "benchLongTasks": [
+            51,
+            109,
+            108
+          ],
+          "handlerP90Ms": 107.86
+        },
+        "legacyStale": {
+          "selectedId": "DY-04",
+          "panelId": "BL-01",
+          "crossTalkCount": 1,
+          "reproduced": true,
+          "eventKinds": [
+            "info:点击切换 → 选中 BL-01，新建 Worker#1，调度延迟 300ms",
+            "info:点击切换 → 选中 DY-04，新建 Worker#2",
+            "ok:结果 DY-04 与当前选中一致，正常定格",
+            "bad:串台覆写！旧站 BL-01 的晚到结果覆盖了当前选中 DY-04 的面板"
+          ]
+        }
+      },
+      "summary": {
+        "total": 18,
+        "passed": 18,
+        "failed": 0
+      }
+    }
+  },
+  "overallPassed": true
+}

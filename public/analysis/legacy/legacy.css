@@ -1,0 +1,50 @@
+/* 历史缺陷复现页样式（对照检验专用，不接入生产入口） */
+.legacy-banner {
+  margin: 16px 22px 0; padding: 12px 16px; border-radius: var(--radius);
+  background: var(--danger-soft); border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fecaca; font-size: 13px; display: flex; gap: 10px; align-items: flex-start;
+}
+.legacy-banner b { color: #fca5a5; }
+.legacy-page { padding: 18px 22px 30px; max-width: 1320px; margin: 0 auto; }
+.case-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.case-tab {
+  padding: 9px 18px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg-elev); color: var(--text-dim); cursor: pointer; font-weight: 700; font-size: 13.5px;
+}
+.case-tab.active { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.case-panel { display: none; flex-direction: column; gap: 14px; }
+.case-panel.active { display: flex; }
+
+.legacy-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 14px; }
+.lg-station-btn {
+  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg-elev-2); color: var(--text); cursor: pointer; font-size: 13px; font-weight: 600;
+}
+.lg-station-btn.active { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+.lg-station-btn small { display: block; font-family: var(--mono); opacity: 0.7; font-weight: 400; }
+
+.legacy-metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+}
+.lm-cell { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.lm-k { font-size: 11px; color: var(--text-faint); letter-spacing: 0.05em; }
+.lm-v { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--warn); margin-top: 2px; }
+.lm-v.good { color: var(--ok); }
+.lm-v.bad { color: var(--danger); }
+
+.legacy-canvas-card { padding: 10px; position: relative; }
+.legacy-canvas { display: block; width: 100%; height: 420px; border-radius: 8px; background: #0a111d; }
+.legacy-attrib-row { display: flex; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 12.5px; }
+.lg-attrib { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: #0d1524; }
+.lg-attrib b { color: var(--accent); }
+.lg-attrib.panel-wrong { border-color: var(--danger); background: var(--danger-soft); }
+.lg-attrib.panel-wrong b { color: var(--danger); }
+
+.crosstalk-log {
+  max-height: 190px; overflow: auto; font-family: var(--mono); font-size: 11.5px;
+  background: #0a111d; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+}
+.crosstalk-log .ct-line { padding: 2px 0; border-bottom: 1px solid var(--line-soft); }
+.crosstalk-log .ct-bad { color: var(--danger); }
+.crosstalk-log .ct-ok { color: var(--ok); }
+.legacy-note { font-size: 12.5px; color: var(--text-dim); }

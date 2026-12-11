@@ -1,0 +1,11 @@
+# 仓内只保留源码与检验脚本；依赖与浏览器自检工具一律放在仓库外（/tmp）。
+node_modules/
+dist/
+build/
+out/
+*.log
+.runtime/
+.DS_Store
+core
+core.*
+*.core

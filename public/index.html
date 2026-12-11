@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>地震监测台网 · 波形分析台</title>
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <link rel="stylesheet" href="/assets/entry.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <div>
+        <h1>地震监测台网 · 多通道波形分析台</h1>
+        <p class="subtitle">后台带通滤波 · 初至波拾取 · 快切台站零串台</p>
+      </div>
+    </div>
+    <nav class="topnav">
+      <span class="seed-chip" id="seed-chip" title="采样序列由启动程序依固定种子合成">种子 <b id="seed-value">—</b></span>
+      <a class="btn btn-ghost" href="/review">震情复核端 →</a>
+      <a class="btn btn-ghost btn-small" href="/legacy" title="历史缺陷复现，仅用于对照检验">缺陷复现</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section id="list-view" class="list-view" aria-label="台站名录">
+      <div class="list-head">
+        <div>
+          <h2>台站名录</h2>
+          <p class="muted">进页仅加载名录；点击「打开波形分析」后才动态加载滤波 Worker 与绘图单元。</p>
+        </div>
+        <div class="list-meta" id="list-meta">正在读取台站目录…</div>
+      </div>
+      <div id="station-grid" class="station-grid" aria-busy="true"></div>
+      <div id="list-error" class="alert alert-error hidden"></div>
+    </section>
+
+    <section id="wave-view" class="wave-view-root hidden" aria-label="波形分析界面"></section>
+  </main>
+
+  <footer class="footer">
+    <span>单机自启 · 原生 ESM / Canvas / Web Worker · 仓内无打包编译产出</span>
+    <span class="muted" id="boot-line"></span>
+  </footer>
+
+  <script type="module" src="/assets/entry.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>历史缺陷复现 · 主线程阻塞 / 快切串台</title>
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <link rel="stylesheet" href="/analysis/legacy/legacy.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" style="color:var(--danger)">⚠</span>
+      <div>
+        <h1>历史缺陷复现台（对照检验专用，非生产路径）</h1>
+        <p class="subtitle">同一份固定种子台网采样集 · 还原「主线程同步滤波僵死」与「旧站晚到结果覆写面板」</p>
+      </div>
+    </div>
+    <nav class="topnav">
+      <a class="btn btn-ghost btn-small" href="/">← 返回分析台名录</a>
+      <a class="btn btn-ghost btn-small" href="/review">震情复核端 →</a>
+    </nav>
+  </header>
+
+  <div class="legacy-banner">
+    <span>⚠</span>
+    <div>
+      本页刻意保留两类早年缺陷实现：<b>Case A</b> 把朴素 FIR 滤波直接压在页面主线程点击调用栈中；
+      <b>Case B</b> 每切台站新建无纪元守卫的 Worker，晚到结果无条件覆写面板。
+      生产分析台（<a href="/">/</a> 打开波形）已用后台 Worker + SessionGuard 纪元裁决改造，检验脚本对两者同集对照。
+    </div>
+  </div>
+
+  <main class="legacy-page">
+    <div class="case-tabs">
+      <button class="case-tab" type="button" data-case-tab="block">Case A · 主线程同步滤波</button>
+      <button class="case-tab" type="button" data-case-tab="stale">Case B · 快切旧结果覆写</button>
+    </div>
+
+    <!-- Case A -->
+    <section class="case-panel card" data-case-panel="block">
+      <div class="legacy-controls card" style="box-shadow:none">
+        <span class="muted" style="font-size:12.5px">点击台站即在<b style="color:var(--danger)">主线程</b>同步执行朴素 FIR（331 抽头）+ 拾取：</span>
+        <div id="lg-station-buttons" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+      <div class="legacy-metrics" id="lg-block-metrics"></div>
+      <div class="card legacy-canvas-card">
+        <canvas id="legacy-canvas" class="legacy-canvas"></canvas>
+      </div>
+      <div class="legacy-note" id="lg-block-note">正在预取全部台站波形到内存（保证点击时滤波完整位于事件调用栈）…</div>
+    </section>
+
+    <!-- Case B -->
+    <section class="case-panel card" data-case-panel="stale">
+      <div class="legacy-controls card" style="box-shadow:none">
+        <span class="muted" style="font-size:12.5px">无守卫异步切换（每站独立 Worker）。可手动快切，或用检验钩子执行确定性乱序：</span>
+        <div id="lg-station-buttons-stale" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        <button class="btn btn-danger btn-small" type="button" data-lg-repro="stale">▶ 确定性复现：先切北岭(慢300ms) 再快切东翼</button>
+      </div>
+      <div class="legacy-attrib-row">
+        <div class="lg-attrib" data-lg-selected="1">按钮选中：<b id="lg-selected-id">—</b></div>
+        <div class="lg-attrib" data-lg-panel="1">面板定格归属：<b id="lg-panel-id">—</b></div>
+        <div class="lg-attrib" data-lg-cross="1">串台次数：<b id="lg-cross-count">0</b></div>
+      </div>
+      <div class="card legacy-canvas-card">
+        <canvas id="legacy-canvas-stale" class="legacy-canvas"></canvas>
+      </div>
+      <div>
+        <h3 style="font-size:13px;margin:4px 0 8px">覆写事件时间线</h3>
+        <div class="crosstalk-log" id="lg-ct-log"><div class="ct-line muted">尚无事件</div></div>
+      </div>
+      <div class="legacy-note">复现原理：北岭序列最长（16384 点）且注入 300ms 调度延迟，其结果晚于后点击的东翼（6144 点）返回；旧控制器不校验归属，直接用北岭结果覆盖东翼面板。</div>
+    </section>
+  </main>
+
+  <script type="module" src="/analysis/legacy/legacy.js"></script>
+</body>
+</html>

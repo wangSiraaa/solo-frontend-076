@@ -1,0 +1,20 @@
+{
+  "name": "seismic-network-waveform-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "地震监测台网多通道波形后台滤波寻相分析台 + 震情复核端（零依赖、原生 ESM、固定种子合成）",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/main.js",
+    "serve": "node server/main.js",
+    "check:core": "node scripts/check-core.mjs",
+    "verify:api": "node scripts/verify-api.mjs",
+    "verify:browser": "node scripts/verify-browser.mjs",
+    "verify": "node scripts/verify.mjs",
+    "report": "node scripts/verify.mjs --report-only"
+  },
+  "license": "MIT"
+}
